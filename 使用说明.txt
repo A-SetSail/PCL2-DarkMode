@@ -1,0 +1,34 @@
+PCL2深色模式 使用说明 v1.0
+==========================
+用途：给官方原版 PCL2（Plain Craft Launcher 2）添加深色模式（PCL2深色模式），不替换成社区版，功能保持不变。
+版本：自动适配目标 PCL2 的 exe（已验证 2.99.1.1 和 2.99.2.0）。
+
+【使用方法】
+1. 把 PCL2深色模式补丁.exe 复制到 Plain Craft Launcher 2.exe 所在的文件夹（二者同目录）。
+2. 关闭正在运行的 PCL2，双击 PCL2深色模式补丁.exe。
+3. 点击“安装深色模式”，提示成功后点“启动 PCL”或直接双击 PCL2 即可。
+
+【工作方式】
+- 工具会把补丁工具解压到 PCL\DarkMode\tools（隐藏文件夹），对当前 PCL2 exe 自动适配并生成新版 exe。
+- 如果当前 PCL2 版本的结构和已知版本差异过大，适配失败时不会改动原程序。
+- 同一目录只保留 PCL2 启动器与本工具；补丁文件和安装记录都放在 PCL\DarkMode（隐藏文件夹）：
+  - PCL\DarkMode\backup\Plain Craft Launcher 2.exe ：安装前的原文件备份（用于恢复）
+  - PCL\DarkMode\tools\ ：自动适配工具（PclPatcher.exe、dnlib.dll、PclDarkPatch.dll）
+  - PCL\DarkMode\manifest.txt ：安装信息
+  - PCL\DarkMode\install.log ：操作日志
+- 深色补丁会内嵌进 PCL2 exe，同目录不需要 PclDarkPatch.dll。
+
+【恢复安装前的版本】
+打开工具，点击“恢复备份”即可；也可以关闭 PCL 后，把
+PCL\DarkMode\backup\Plain Craft Launcher 2.exe 复制回程序目录覆盖同名 exe。
+（如果你之后更新过 PCL 再安装，备份会更新为那次安装前的文件。）
+
+【PCL 更新后】
+PCL 自动更新或重新安装会覆盖被修改的 exe，深色模式会失效。
+再次打开本工具，点击“安装深色模式”即可重新适配。如果新版结构变化太大，工具会提示适配失败且不改动原程序。
+
+【提示】
+- 安装/恢复前需要先关闭 PCL；工具检测到 PCL 正在运行时会提示先关闭。
+- 以当前 Windows 用户的正常权限运行即可，无需管理员（只要文件夹可写）。
+- 工具为单文件，无需安装其他组件（PCL 本身要求 .NET Framework 4.8）。
+- 本程序由 AI 辅助完成：代码、逆向分析、安装器与文档在 AI 协作下生成，作者负责需求、测试与发布。
